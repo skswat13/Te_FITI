@@ -1,4 +1,9 @@
 const $=s=>document.querySelector(s);
+
+// CARTO basemap key: paste your CARTO API key below.
+const CARTO_API_KEY = "PASTE_YOUR_CARTO_API_KEY_HERE";
+const CARTO_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const CARTO_TILES = `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(CARTO_API_KEY)}`;
 const CAMS=[{k:"front",a:"a-front",l:"Front"},{k:"back",a:"a-back",l:"Rear"},
   {k:"left_repeater",a:"a-left",l:"Left"},{k:"right_repeater",a:"a-right",l:"Right"},
   {k:"left_pillar",a:"a-lp",l:"Pillar L"},{k:"right_pillar",a:"a-rp",l:"Pillar R"}];
@@ -508,7 +513,7 @@ function buildGps(){ gpsPts=(tele&&tele.frames)?tele.frames.filter(f=>f.lat&&f.l
 function ensureMap(){
   if(lmap||!window.L) return lmap;
   lmap=L.map("map",{attributionControl:false});
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(lmap);
+  L.tileLayer(CARTO_TILES,{maxZoom:19,attribution:CARTO_ATTRIBUTION}).addTo(lmap);
   return lmap;
 }
 function drawTrack(){
@@ -599,7 +604,7 @@ function initLandingMap(){
   if(landingMap||!window.L) return landingMap;
   try{
     landingMap=L.map("landingMap",{attributionControl:false});
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:''}).addTo(landingMap);
+    L.tileLayer(CARTO_TILES,{maxZoom:19,attribution:CARTO_ATTRIBUTION}).addTo(landingMap);
     tripLayerGroup=L.layerGroup().addTo(landingMap);
     markerLayerGroup=L.layerGroup().addTo(landingMap);
     landingMap.setView([0,0],2);
@@ -974,7 +979,7 @@ function initTripDetailMap(){
     // per segment so each can carry its own speed color — canvas rendering
     // keeps that many paths smooth where SVG would bog down.
     tripDetailMap=L.map("tripDetailMap",{attributionControl:false,preferCanvas:true});
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:''}).addTo(tripDetailMap);
+    L.tileLayer(CARTO_TILES,{maxZoom:19,attribution:CARTO_ATTRIBUTION}).addTo(tripDetailMap);
     tripDetailMap.setView([51.16,10.45],5);
   }catch(e){ console.error("Trip detail map init failed:", e); }
   return tripDetailMap;
