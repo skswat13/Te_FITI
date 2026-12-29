@@ -29,6 +29,8 @@ KEEPTEL="true"
 if bashio::config.has_value 'keep_telemetry_on_delete'; then KEEPTEL=$(bashio::config 'keep_telemetry_on_delete'); fi
 KEYMODE=$(bashio::config 'key_after_decrypt')
 DEBUG=$(bashio::config 'debug_logging')
+CARTO_API_KEY=$(bashio::config 'carto_api_key')
+export CARTO_API_KEY
 VERS="3.0"
 if bashio::config.has_value 'smb_version'; then VERS=$(bashio::config 'smb_version'); fi
 
