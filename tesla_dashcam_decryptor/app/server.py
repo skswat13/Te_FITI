@@ -2545,6 +2545,27 @@ class H(BaseHTTPRequestHandler):
                 return self._send(403, {"error": "forbidden"})
             if not os.path.isfile(fp):
                 return self._send(404, {"error": "not found"})
+            # Inject the CARTO key at runtime from the local HA add-on options.
+            # The placeholder in GitHub is never replaced in the repository itself.
+            if os.path.basename(fp) == "app.js":
+                try:
+                    with open(fp, "r", encoding="utf-8") as f:
+                        source = f.read()
+                    key_literal = json.dumps(os.environ.get("CARTO_API_KEY", ""))
+                    source = source.replace('"__TE_FITI_CARTO_API_KEY__"', key_literal)
+                    body = source.encode("utf-8")
+                    etag = '"' + hashlib.sha256(body).hexdigest()[:24] + '"'
+                    if self.headers.get("If-None-Match") == etag:
+                        self.send_response(304)
+                        self.send_header("ETag", etag)
+                        self.send_header("Cache-Control", "no-cache")
+                        self.end_headers()
+                        return
+                    return self._send(200, body, "application/javascript",
+                                      {"ETag": etag, "Cache-Control": "no-cache"})
+                except Exception as e:
+                    _dbg(f"Could not prepare app.js: {e}")
+                    return self._send(500, {"error": "could not load viewer script"})
             # Revalidate rather than cache blindly: a plain max-age would leave
             # browsers running the previous app.js for that long after an add-on
             # update. With an ETag the check costs one 304 and stays correct.
