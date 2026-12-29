@@ -1,5 +1,5 @@
 name: Te_FITI CARTO
-version: "0.7.50"
+version: "0.7.51"
 slug: te_fiti_carto
 description: >-
   Multi-camera Tesla dashcam viewer for Home Assistant with telemetry HUD,
@@ -20,6 +20,7 @@ privileged:
   - DAC_READ_SEARCH
 apparmor: false
 options:
+  carto_api_key: ""
   smb_host: "192.168.1.100"
   smb_share: "Tesla_Video"
   clips_subpath: "TeslaCam"
@@ -41,6 +42,7 @@ options:
   delete_originals: true
   debug_logging: false
 schema:
+  carto_api_key: password?
   smb_host: str
   smb_share: str
   clips_subpath: str
