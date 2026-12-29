@@ -1,6 +1,6 @@
-name: Te_FITI
-version: "0.7.47"
-slug: te_fiti
+name: Te_FITI CARTO
+version: "0.7.48"
+slug: te_fiti_carto
 description: >-
   Multi-camera Tesla dashcam viewer for Home Assistant with telemetry HUD,
   GPS map and event metadata. Optionally decrypts encrypted clips (firmware
@@ -13,7 +13,7 @@ init: false
 ingress: true
 ingress_port: 8099
 panel_icon: mdi:car-cctv
-panel_title: Te_FITI
+panel_title: Te_FITI CARTO
 # CIFS mount requires SYS_ADMIN; default AppArmor blocks mount syscall.
 privileged:
   - SYS_ADMIN
