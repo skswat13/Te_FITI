@@ -513,7 +513,7 @@ function buildGps(){ gpsPts=(tele&&tele.frames)?tele.frames.filter(f=>f.lat&&f.l
 function ensureMap(){
   if(lmap||!window.L) return lmap;
   lmap=L.map("map",{attributionControl:false});
-  L.tileLayer(CARTO_TILES,{maxNativeZoom:20,maxZoom:20,attribution:CARTO_ATTRIBUTION}).addTo(lmap);
+  L.tileLayer(CARTO_TILES,{maxNativeZoom:18,maxZoom:20,attribution:CARTO_ATTRIBUTION}).addTo(lmap);
   return lmap;
 }
 function drawTrack(){
@@ -604,7 +604,7 @@ function initLandingMap(){
   if(landingMap||!window.L) return landingMap;
   try{
     landingMap=L.map("landingMap",{attributionControl:false});
-    L.tileLayer(CARTO_TILES,{maxNativeZoom:20,maxZoom:20,attribution:CARTO_ATTRIBUTION}).addTo(landingMap);
+    L.tileLayer(CARTO_TILES,{maxNativeZoom:18,maxZoom:20,attribution:CARTO_ATTRIBUTION}).addTo(landingMap);
     tripLayerGroup=L.layerGroup().addTo(landingMap);
     markerLayerGroup=L.layerGroup().addTo(landingMap);
     landingMap.setView([0,0],2);
@@ -979,7 +979,7 @@ function initTripDetailMap(){
     // per segment so each can carry its own speed color — canvas rendering
     // keeps that many paths smooth where SVG would bog down.
     tripDetailMap=L.map("tripDetailMap",{attributionControl:false,preferCanvas:true});
-    L.tileLayer(CARTO_TILES,{maxNativeZoom:20,maxZoom:20,attribution:CARTO_ATTRIBUTION}).addTo(tripDetailMap);
+    L.tileLayer(CARTO_TILES,{maxNativeZoom:18,maxZoom:20,attribution:CARTO_ATTRIBUTION}).addTo(tripDetailMap);
     tripDetailMap.setView([51.16,10.45],5);
   }catch(e){ console.error("Trip detail map init failed:", e); }
   return tripDetailMap;
